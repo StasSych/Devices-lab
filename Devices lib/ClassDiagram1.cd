@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="ComputerSystem.Components.DeviceComponent" Collapsed="true">
+    <Position X="5.25" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAAAAAAAAQAAACAAAAQAAAAAAAAAAAAAAIIAAAA=</HashCode>
+      <FileName>Components\DeviceComponent.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Components.Memory" Collapsed="true">
+    <Position X="3" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAQBAAAIAAAA=</HashCode>
+      <FileName>Components\Memory.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Components.Processor" Collapsed="true">
+    <Position X="5.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAEAAAAAAAAAEAAAAAAAAAAAAAAAIAAAA=</HashCode>
+      <FileName>Components\Processor.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Components.TouchScreen" Collapsed="true">
+    <Position X="7.5" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAAAAAAAAAAAAAAAAAAAEAAAAAgAAAAAgAAAAIAAAA=</HashCode>
+      <FileName>Components\TouchScreen.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Devices.ElectronicDevice" Collapsed="true">
+    <Position X="5.25" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QRzAAQBgAACIAARQgQCIBAAsAEAAEAAAQAggGAoAAlA=</HashCode>
+      <FileName>Devices\ElectronicDevices.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="ComputerSystem.Devices.Laptop" Collapsed="true">
+    <Position X="3" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAEAAAAAAAAIAAJAAAAAAEAAAAAAAAAAAAAAAAEAgA=</HashCode>
+      <FileName>Devices\Laptop.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Devices.Smartphone" Collapsed="true">
+    <Position X="5.25" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAQAAAAAAAAAAAigAAAEAAAAAAAAAAAAAAAAAAgg=</HashCode>
+      <FileName>Devices\Smartphone.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Devices.Tablet" Collapsed="true">
+    <Position X="7.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAABAAAAAAAAAAAAAEAAAACQQAAAAAAAAAQAgA=</HashCode>
+      <FileName>Devices\Tablet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Power.Battery" Collapsed="true">
+    <Position X="2.75" Y="7.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AABAAAAAAAACAAAAgAAAAAAAAAAAAAAAAIIAIIAAAAA=</HashCode>
+      <FileName>Power\Battery.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Power.PowerSource" Collapsed="true">
+    <Position X="2.75" Y="6.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAIAAAQiBAAAAAAAAAACIAAQAAQAAAYAAgBAIAA=</HashCode>
+      <FileName>Power\PowerSource.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="ComputerSystem.Activity" Collapsed="true">
+    <Position X="10" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAgAAAAAAAA0AAAQAAQAAAAAAAAAAQEAAAAAAIA=</HashCode>
+      <FileName>Activity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Interface Name="ComputerSystem.IPowerConsumable" Collapsed="true">
+    <Position X="10" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AQAAAAAgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAABA=</HashCode>
+      <FileName>Interfaces.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="ComputerSystem.INetworkDependent" Collapsed="true">
+    <Position X="13.5" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Interfaces.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="ComputerSystem.IExternalDeviceDependent" Collapsed="true">
+    <Position X="11.75" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAQ=</HashCode>
+      <FileName>Interfaces.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Interface Name="ComputerSystem.IActivityPerformer" Collapsed="true">
+    <Position X="10" Y="1.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Interfaces.cs</FileName>
+    </TypeIdentifier>
+  </Interface>
+  <Enum Name="ComputerSystem.ActivityType" Collapsed="true">
+    <Position X="10" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAgAAAEAAAAAAAAAAAAAAAAAAAgAAAgAAAAAAAAEAAg=</HashCode>
+      <FileName>Enum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ComputerSystem.BatteryType" Collapsed="true">
+    <Position X="11.75" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAIAAAAAAAAA=</HashCode>
+      <FileName>Enum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ComputerSystem.MemoryType" Collapsed="true">
+    <Position X="10" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>EAAgAAAAAAAAQgAAAAAAAAAAAAAAAAAAAAAAAAAIAAA=</HashCode>
+      <FileName>Enum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ComputerSystem.PowerStatus" Collapsed="true">
+    <Position X="11.75" Y="4.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAACAAAAAAAAAAAAAAAAAGAAgAAAAAAAAAIAAAAA=</HashCode>
+      <FileName>Enum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="ComputerSystem.DeviceStatus" Collapsed="true">
+    <Position X="13.5" Y="3.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAIAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAACIA=</HashCode>
+      <FileName>Enum.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
