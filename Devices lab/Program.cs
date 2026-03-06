@@ -1,10 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading;
-using ComputerSystem;
+﻿using ComputerSystem;
+using ComputerSystem.Builders;
 using ComputerSystem.Components;
 using ComputerSystem.Devices;
 using ComputerSystem.Power;
+using System;
+using System.Collections.Generic;
+using System.Threading;
 
 namespace ComputerSystemDemo
 {
@@ -20,9 +21,34 @@ namespace ComputerSystemDemo
 
             Console.WriteLine("Симуляція комп'ютерної техніки\n");
 
-            laptop = CreateAndSetupLaptop();
-            smartphone = CreateAndSetupSmartphone();
-            tablet = CreateAndSetupTablet();
+            var gamingLaptop = new LaptopBuilder()
+                .WithModel("Legion Pro 7")
+                .WithManufacturer("Lenovo")
+                .AsGamingLaptop()
+                .ConnectExternalDevice("Gaming Mouse")
+                .ConnectExternalDevice("Gaming Headset")
+                .Build();
+
+            laptop = gamingLaptop;
+
+            var smartphone1 = new SmartphoneBuilder()
+                .WithModel("iPhone 14 Pro")
+                .WithManufacturer("Apple")
+                .AsFlagshipPhone()
+                .ConnectExternalDevice("AirPods Pro")
+                .Build();
+
+            smartphone = smartphone1;
+
+            var tablet1 = new TabletBuilder()
+                .WithModel("Surface Pro 8")
+                .WithManufacturer("Microsoft")
+                .AsProTablet()
+                .ConnectExternalDevice("Surface Pen")
+                .ConnectExternalDevice("Type Cover Keyboard")
+                .Build();
+
+            tablet = tablet1;
 
             bool exit = false;
             while (!exit)
@@ -195,68 +221,7 @@ namespace ComputerSystemDemo
             }
         }
 
-        static Laptop CreateAndSetupLaptop()
-        {
-            var laptop = new Laptop("ThinkPad X1", "Lenovo", BatteryType.Large_5000_7000);
-
-            laptop.AddComponent(new Processor("Intel Core i7", "Intel", 8, 3.6, "x64"));
-            laptop.AddComponent(new Memory("DDR4 RAM", "Samsung", MemoryType.RAM, 16, 3200));
-            laptop.AddComponent(new Memory("NVMe SSD", "WD", MemoryType.SSD, 512, 3500));
-            laptop.AddComponent(new TouchScreen("Full HD", "LG", 15.6, "1920x1080", false));
-
-            laptop.InstallSoftware("Windows 11");
-            laptop.InstallSoftware("Office 365");
-            laptop.InstallSoftware("Print Drivers");
-
-            laptop.ConnectToNetwork();
-
-            laptop.ConnectDevice("Printer");
-            laptop.ConnectDevice("Mouse");
-
-            laptop.TurnOn();
-            return laptop;
-        }
-
-        static Smartphone CreateAndSetupSmartphone()
-        {
-            var smartphone = new Smartphone("Galaxy S21", "Samsung", BatteryType.Small_2000_3000);
-
-            smartphone.AddComponent(new Processor("Snapdragon 888", "Qualcomm", 8, 2.84, "ARM"));
-            smartphone.AddComponent(new Memory("LPDDR5", "Samsung", MemoryType.RAM, 8, 6400));
-            smartphone.AddComponent(new Memory("UFS 3.1", "Samsung", MemoryType.Flash, 128, 2100));
-            smartphone.AddComponent(new TouchScreen("AMOLED", "Samsung", 6.7, "2400x1080", true, 10));
-
-            smartphone.InstallSoftware("Android 13");
-            smartphone.InstallSoftware("Messaging App");
-            smartphone.InstallSoftware("Camera App");
-
-            smartphone.ConnectToNetwork();
-            smartphone.ConnectDevice("Headphones");
-
-            smartphone.TurnOn();
-            return smartphone;
-        }
-
-        static Tablet CreateAndSetupTablet()
-        {
-            var tablet = new Tablet("iPad Air", "Apple", BatteryType.Large_5000_7000);
-
-            tablet.AddComponent(new Processor("Apple M1", "Apple", 8, 3.2, "ARM"));
-            tablet.AddComponent(new Memory("Unified", "Apple", MemoryType.RAM, 8, 6400));
-            tablet.AddComponent(new Memory("SSD", "Apple", MemoryType.SSD, 256, 3500));
-            tablet.AddComponent(new TouchScreen("Retina", "Apple", 10.9, "2360x1640", true, 10));
-
-            tablet.InstallSoftware("iPadOS 16");
-            tablet.InstallSoftware("Procreate");
-            tablet.InstallSoftware("Apple Books");
-
-            tablet.ConnectToNetwork();
-            tablet.ConnectDevice("Apple Pencil");
-            tablet.ConnectDevice("Keyboard");
-
-            tablet.TurnOn();
-            return tablet;
-        }
+        
 
         static void DemonstrateLaptop(Laptop laptop)
         {

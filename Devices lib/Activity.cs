@@ -41,6 +41,7 @@ namespace ComputerSystem
                     RequiredSoftware.Add("Game Engine");
                     RequiredSoftware.Add("Graphics Drivers");
                     RequiredSoftware.Add("Game");
+                    RequiredExternalDevices.Add("GPU");
                     break;
 
                 case ActivityType.Chat:
