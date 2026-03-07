@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using ComputerSystem.Components;
+﻿using ComputerSystem.Components;
 using ComputerSystem.Power;
+using Devices_lib.ActivityTypes;
+using System;
+using System.Collections.Generic;
 
 namespace ComputerSystem.Devices
 {
@@ -30,50 +31,19 @@ namespace ComputerSystem.Devices
                 return false;
             }
 
-            var printActivity = new Activity(ActivityType.Print, "Print Document")
-            {
-                RequiredExternalDevices = new List<string> { "Printer" },
-                RequiredSoftware = new List<string> { "Print Drivers" }
-            };
-
-            if (StartActivity(printActivity))
-            {
-                Console.WriteLine($"Printing document: {document}");
-                return true;
-            }
-
-            return false;
+            var activity = new PrintActivity(document);
+            return StartActivity(activity);
         }
         public bool PlayGame(string gameName, bool isOnline = false)
         {
-            var gameActivity = new Activity(ActivityType.Game, $"Play {gameName}")
-            {
-                IsNetworkRequired = isOnline,
-                IsHardwareIntensive = true
-            };
-
-            gameActivity.RequiredSoftware.Add("Game Engine");
-            gameActivity.RequiredSoftware.Add("Graphics Drivers");
-
-            if (isOnline)
-            {
-                gameActivity.RequiredSoftware.Add("Game Client");
-            }
-
-            return StartActivity(gameActivity);
+            var activity = new GameActivity(gameName, isOnline);
+            return StartActivity(activity);
         }
 
         public bool WorkOnDocument(string documentName)
         {
-            var workActivity = new Activity(ActivityType.Work, $"Work on {documentName}");
-
-            if (StartActivity(workActivity))
-            {
-                Console.WriteLine($"Working on document: {documentName}");
-                return true;
-            }
-
-            return false;
+            var activity = new WorkActivity(documentName);
+            return StartActivity(activity);
         }
         public override string GetDeviceInfo()
         {

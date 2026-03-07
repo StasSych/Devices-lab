@@ -1,8 +1,10 @@
-﻿using System;
+﻿using ComputerSystem.Components;
+using ComputerSystem.Power;
+using Devices_lib.ActivityTypes;
+using Devices_lib.ActivityTypes.ComputerSystem.Activities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using ComputerSystem.Components;
-using ComputerSystem.Power;
 
 namespace ComputerSystem.Devices
 {
@@ -171,33 +173,10 @@ namespace ComputerSystem.Devices
             return true;
         }
 
-        public virtual bool StartActivity(Activity activity)
+        public virtual bool StartActivity(ActivityType type, string name)
         {
-            if (!CanPerformActivity(activity))
-            {
-                return false;
-            }
-
-            if (currentActivity != null)
-            {
-                StopActivity();
-            }
-
-            currentActivity = activity;
-            status = DeviceStatus.On;
-
-            if (!powerSource.IsPluggedIn)
-            {
-                double consumptionRate = activity.IsHardwareIntensive ?
-                    activity.PowerConsumptionRate * 1.5 : activity.PowerConsumptionRate;
-                powerSource.ConsumePower(consumptionRate * 0.01); // 0.01 = 1% від швидкості споживання
-            }
-
-            OnActivityChanged(activity);
-            OnStatusChanged(status);
-
-            Console.WriteLine($"Started activity: {activity.Name}");
-            return true;
+            var activity = ActivityFactory.CreateActivity(type, name);
+            return StartActivity(activity);
         }
 
         public virtual void StopActivity()
@@ -286,6 +265,36 @@ namespace ComputerSystem.Devices
                 Console.WriteLine($"- {component.GetSpecs()}");
             }
         }
+
+        public virtual bool StartActivity(Activity activity)
+        {
+            if (!activity.CanExecute(this))
+            {
+                Console.WriteLine($"Cannot start activity: {activity.Name}");
+                return false;
+            }
+
+            // Зупиняємо поточну активність
+            StopActivity();
+
+            currentActivity = activity;
+            status = DeviceStatus.On;
+
+            // Витрачаємо енергію
+            if (!powerSource.IsPluggedIn)
+            {
+                double consumptionRate = activity.IsHardwareIntensive ?
+                    activity.PowerConsumptionRate * 1.5 : activity.PowerConsumptionRate;
+                powerSource.ConsumePower(consumptionRate * 0.01);
+            }
+
+            OnActivityChanged(activity);
+            OnStatusChanged(status);
+
+            Console.WriteLine($"Started activity: {activity.Name}");
+            return true;
+        }
+
 
         ~ElectronicDevice()
         {

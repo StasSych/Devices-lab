@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using ComputerSystem.Components;
+﻿using ComputerSystem.Components;
 using ComputerSystem.Power;
+using Devices_lib.ActivityTypes;
+using System;
+using System.Collections.Generic;
 
 namespace ComputerSystem.Devices
 {
@@ -23,81 +24,31 @@ namespace ComputerSystem.Devices
             installedSoftware.Add("Web Browser");
         }
 
-        public bool MakeCall(string phoneNumber, int durationMinutes = 5)
+        public bool MakeCall(string phoneNumber, int duration)
         {
-            if (!HasSIMCard)
-            {
-                Console.WriteLine("Cannot make call: No SIM card inserted.");
-                return false;
-            }
-
-            var callActivity = new Activity(ActivityType.Work, $"Call to {phoneNumber}")
-            {
-                IsNetworkRequired = true,
-                PowerConsumptionRate = 0.5
-            };
-
-            if (StartActivity(callActivity))
-            {
-                Console.WriteLine($"Calling {phoneNumber}...");
-                Console.WriteLine($"Call duration: {durationMinutes} minutes");
-                return true;
-            }
-
-            return false;
+            // Дзвінок - це специфічна активність, можна створити окремий клас
+            // Але для простоти використаємо ChatActivity
+            var activity = new ChatActivity($"Call to {phoneNumber}");
+            return StartActivity(activity);
         }
 
         public bool SendMessage(string phoneNumber, string message)
         {
-            var messageActivity = new Activity(ActivityType.Chat, $"Send message to {phoneNumber}")
-            {
-                IsNetworkRequired = true,
-                PowerConsumptionRate = 0.1
-            };
-
-            messageActivity.RequiredSoftware.Add("Messaging App");
-
-            if (StartActivity(messageActivity))
-            {
-                Console.WriteLine($"Sending message to {phoneNumber}: {message}");
-                return true;
-            }
-
-            return false;
+            var activity = new ChatActivity($"Sending message to {phoneNumber}: {message}");
+            return StartActivity(activity);
+           
         }
 
-        public bool TakePhoto(bool useFrontCamera = false)
+        public bool TakePhoto()
         {
-            string cameraType = useFrontCamera ? "Front" : "Rear";
-            var photoActivity = new Activity(ActivityType.Work, $"Take photo with {cameraType} camera");
-
-            photoActivity.RequiredSoftware.Add("Camera App");
-
-            if (StartActivity(photoActivity))
-            {
-                Console.WriteLine($"Photo taken with {cameraType} camera.");
-                return true;
-            }
-
-            return false;
+            var activity = new WorkActivity("Taking photo");
+            return StartActivity(activity);
         }
 
         public bool PlayMusic(string songName)
         {
-            var musicActivity = new Activity(ActivityType.Music, $"Play: {songName}")
-            {
-                RequiredExternalDevices = new List<string> { "Speakers/Headphones" }
-            };
-
-            musicActivity.RequiredSoftware.Add("Media Player");
-
-            if (StartActivity(musicActivity))
-            {
-                Console.WriteLine($"Now playing: {songName}");
-                return true;
-            }
-
-            return false;
+            var activity = new MusicActivity(songName);
+            return StartActivity(activity);
         }
 
         public override string GetDeviceInfo()

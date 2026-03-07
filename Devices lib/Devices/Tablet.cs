@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using ComputerSystem.Components;
+﻿using ComputerSystem.Components;
 using ComputerSystem.Power;
+using Devices_lib.ActivityTypes;
+using System;
+using System.Collections.Generic;
 
 namespace ComputerSystem.Devices
 {
@@ -24,61 +25,39 @@ namespace ComputerSystem.Devices
             installedSoftware.Add("Web Browser");
             installedSoftware.Add("E-Reader");
         }
-      
+
 
 
         public bool WatchVideo(string videoTitle)
         {
-            var videoActivity = new Activity(ActivityType.Video, $"Watch: {videoTitle}")
-            {
-                IsHardwareIntensive = true,
-                RequiredExternalDevices = new List<string> { "Speakers/Headphones" }
-            };
+            var activity = new VideoActivity(videoTitle, false);
 
-            videoActivity.RequiredSoftware.Add("Media Player");
-
-            if (StartActivity(videoActivity))
+            if (StartActivity(activity))
             {
-                Console.WriteLine($"Watching: {videoTitle}");
                 return true;
             }
-
             return false;
         }
 
         public bool ReadEBook(string bookTitle)
         {
-            var readActivity = new Activity(ActivityType.Work, $"Read: {bookTitle}")
-            {
-                PowerConsumptionRate = 0.2
-            };
+            var activity = new WorkActivity($"Read {bookTitle}");
 
-            readActivity.RequiredSoftware.Add("E-Reader");
-
-            if (StartActivity(readActivity))
+            if (StartActivity(activity))
             {
-                Console.WriteLine($"Reading: {bookTitle}");
                 return true;
             }
-
             return false;
         }
 
         public bool BrowseWeb(string website)
         {
-            var browseActivity = new Activity(ActivityType.Work, $"Browse: {website}")
-            {
-                IsNetworkRequired = true
-            };
+            var activity = new WorkActivity($"Browsing {website}");
 
-            browseActivity.RequiredSoftware.Add("Web Browser");
-
-            if (StartActivity(browseActivity))
+            if (StartActivity(activity))
             {
-                Console.WriteLine($"Browsing: {website}");
                 return true;
             }
-
             return false;
         }
 

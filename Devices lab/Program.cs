@@ -3,6 +3,7 @@ using ComputerSystem.Builders;
 using ComputerSystem.Components;
 using ComputerSystem.Devices;
 using ComputerSystem.Power;
+using Devices_lib.ActivityTypes;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -283,7 +284,7 @@ namespace ComputerSystemDemo
             }
 
             Console.WriteLine("\n3. Фотографування:");
-            if (smartphone.TakePhoto(false))
+            if (smartphone.TakePhoto())
             {
                 SimulateActivity("Робимо фото", 1000);
                 smartphone.StopActivity();
@@ -346,21 +347,18 @@ namespace ComputerSystemDemo
             testDevice.TurnOn();
 
             Console.WriteLine("Спроба запустити гру без ПЗ:");
-            var gameActivity = new Activity(ActivityType.Game, "Test Game");
-            gameActivity.RequiredSoftware.Add("Game Engine");
+            var gameActivity = new GameActivity("Play Chess", false);
             bool canPlay = testDevice.StartActivity(gameActivity);
             Console.WriteLine($"   Результат: {(canPlay ? "Успіх" : "Помилка - відсутнє ПЗ")}\n");
 
             Console.WriteLine(" Спроба слухати музику без навушників:");
-            var musicActivity = new Activity(ActivityType.Music, "Test Music");
-            musicActivity.RequiredExternalDevices.Add("Headphones");
+            var musicActivity = new MusicActivity("Classical Playlist");
             testDevice.InstallSoftware("Media Player");
             bool canListen = testDevice.StartActivity(musicActivity);
             Console.WriteLine($"   Результат: {(canListen ? "Успіх" : "Помилка - відсутні навушники")}\n");
 
             Console.WriteLine(" Спроба спілкуватись без мережі:");
-            var chatActivity = new Activity(ActivityType.Chat, "Test Chat");
-            chatActivity.IsNetworkRequired = true;
+            var chatActivity = new ChatActivity("Team Meeting");
             chatActivity.RequiredSoftware.Add("Chat App");
             testDevice.InstallSoftware("Chat App");
             testDevice.DisconnectFromNetwork();
