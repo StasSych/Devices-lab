@@ -4,6 +4,7 @@ using ComputerSystem.Components;
 using ComputerSystem.Devices;
 using ComputerSystem.Power;
 using Devices_lib.ActivityTypes;
+using Devices_lib.ActivityTypes.ComputerSystem.Activities;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -347,18 +348,18 @@ namespace ComputerSystemDemo
             testDevice.TurnOn();
 
             Console.WriteLine("Спроба запустити гру без ПЗ:");
-            var gameActivity = new GameActivity("Play Chess", false);
+            var gameActivity = ActivityFactory.CreateGameActivity("Play Chess", false);
             bool canPlay = testDevice.StartActivity(gameActivity);
             Console.WriteLine($"   Результат: {(canPlay ? "Успіх" : "Помилка - відсутнє ПЗ")}\n");
 
             Console.WriteLine(" Спроба слухати музику без навушників:");
-            var musicActivity = new MusicActivity("Classical Playlist");
+            var musicActivity = ActivityFactory.CreateMusicActivity("Classical Playlist");
             testDevice.InstallSoftware("Media Player");
             bool canListen = testDevice.StartActivity(musicActivity);
             Console.WriteLine($"   Результат: {(canListen ? "Успіх" : "Помилка - відсутні навушники")}\n");
 
             Console.WriteLine(" Спроба спілкуватись без мережі:");
-            var chatActivity = new ChatActivity("Team Meeting");
+            var chatActivity = ActivityFactory.CreateChatActivity("Team Meeting");
             chatActivity.RequiredSoftware.Add("Chat App");
             testDevice.InstallSoftware("Chat App");
             testDevice.DisconnectFromNetwork();
